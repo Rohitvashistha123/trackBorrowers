@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: covenantiq-cs-command-center
+    runtime: python
+    plan: starter
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 app.py
+    healthCheckPath: /login
+    disk:
+      name: command-center-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: COMMAND_CENTER_DATA_DIR
+        value: /data
+      - key: COMMAND_CENTER_HOST
+        value: 0.0.0.0
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: COMMAND_CENTER_DEFAULT_PASSWORD
+        sync: false
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: MAINSTREET_SLACK_CHANNEL_ID
+        value: D08E9PMMSDR
